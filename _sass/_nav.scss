@@ -1,0 +1,118 @@
+.site-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 2px solid var(--border);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.nav-inner {
+  max-width: $container-max;
+  margin: 0 auto;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.nav-logo {
+  font-family: $font-heading;
+  font-size: 0.8rem;
+  color: var(--highlight);
+  text-decoration: none;
+  flex-shrink: 0;
+
+  &:hover {
+    color: var(--accent-blue);
+  }
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+
+  a {
+    font-family: $font-heading;
+    font-size: 0.5rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+
+    &:hover,
+    &.active {
+      color: var(--highlight);
+    }
+  }
+}
+
+.theme-toggle {
+  background: none;
+  border: 2px solid var(--border);
+  color: var(--highlight);
+  cursor: pointer;
+  padding: 0.4rem 0.5rem;
+  font-size: 1rem;
+  line-height: 1;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--highlight);
+  }
+
+  .theme-icon::after {
+    content: "\1F525"; // Fire/torch emoji for dark mode
+  }
+}
+
+[data-theme="light"] .theme-toggle .theme-icon::after {
+  content: "\2600"; // Sun for light mode
+}
+
+// Mobile hamburger button
+.nav-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 4px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.25rem;
+
+  span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text);
+    transition: transform 0.2s, opacity 0.2s;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    background: var(--bg);
+    border-bottom: 2px solid var(--border);
+    padding: 1rem 1.5rem;
+    gap: 1rem;
+
+    &.open {
+      display: flex;
+    }
+  }
+
+  .nav-menu-btn {
+    display: flex;
+  }
+}

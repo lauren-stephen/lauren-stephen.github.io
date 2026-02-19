@@ -1,0 +1,19 @@
+title: Lauren Stephen
+description: Technical Writer. PhD in English. Software Developer.
+url: "https://lauren-stephen.github.io"
+baseurl: ""
+
+markdown: kramdown
+permalink: pretty
+
+sass:
+  sass_dir: _sass
+  style: compressed
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - CLAUDE.md
+  - .claude
+  - "Lauren Stephen Tech Writer (2024).pdf"

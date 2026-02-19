@@ -1,0 +1,104 @@
+// RPG-style dialog box panel
+.rpg-panel {
+  background: var(--bg-surface);
+  border: $border-width solid var(--border);
+  outline: $border-width solid var(--border);
+  outline-offset: $border-width;
+  padding: $panel-padding;
+  position: relative;
+  box-shadow: 0 4px 16px var(--panel-shadow);
+}
+
+// Section headers styled as RPG chapter titles
+.rpg-header {
+  text-align: center;
+  margin-bottom: 3rem;
+
+  .chapter-label {
+    font-family: $font-heading;
+    font-size: 0.6rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    display: inline-block;
+    position: relative;
+    padding: 0 1.5rem;
+
+    &::before,
+    &::after {
+      content: "---";
+      color: var(--border);
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      font-family: $font-heading;
+      font-size: 0.6rem;
+    }
+
+    &::before {
+      right: 100%;
+      margin-right: 0.5rem;
+    }
+
+    &::after {
+      left: 100%;
+      margin-left: 0.5rem;
+    }
+  }
+}
+
+// Pixel-style horizontal divider
+.pixel-divider {
+  height: 4px;
+  border: none;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--border) 0px,
+    var(--border) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+  margin: 2rem 0;
+}
+
+// Small label tag styled as inventory item
+.rpg-tag {
+  display: inline-block;
+  font-family: $font-heading;
+  font-size: 0.5rem;
+  color: var(--accent-green);
+  border: 1px solid var(--accent-green);
+  padding: 0.25rem 0.5rem;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+// Locked quest item styling
+.rpg-panel--locked {
+  background: var(--locked-bg);
+  border-color: var(--locked-text);
+  outline-color: var(--locked-text);
+  opacity: 0.7;
+
+  .locked-icon {
+    font-size: 1.5rem;
+    display: block;
+    text-align: center;
+    margin-bottom: 0.75rem;
+    filter: grayscale(1);
+  }
+
+  .locked-label {
+    font-family: $font-heading;
+    font-size: 0.6rem;
+    color: var(--locked-text);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+  }
+}

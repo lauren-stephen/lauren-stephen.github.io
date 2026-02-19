@@ -1,0 +1,42 @@
+.writing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.writing-card {
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--highlight);
+  }
+}
+
+.writing-card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.writing-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.writing-card-title {
+  margin-bottom: 0.75rem;
+}
+
+.writing-card-desc {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.writing-card-link {
+  font-family: $font-heading;
+  font-size: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
